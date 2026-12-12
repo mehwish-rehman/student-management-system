@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 40px;
+        }
+        h1 { color: #1e3a5f; }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #1e3a5f;
+            color: white;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Student Management System</h1>
+
+<h2>Add Student</h2>
+
+<form action="/add" method="POST">
+    <input name="name" placeholder="Student Name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="department" placeholder="Department" required>
+    <button type="submit">Add Student</button>
+</form>
+
+<h2>Student Records</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Student Information</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>
+            <form action="/update/{{ student.id }}" method="POST">
+                <input name="name" value="{{ student.name }}" required>
+                <input name="email" type="email" value="{{ student.email }}" required>
+                <input name="department" value="{{ student.department }}" required>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+        <td>
+            <form action="/delete/{{ student.id }}" method="POST">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
