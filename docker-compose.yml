@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: student-management-system:v1
+    container_name: student-web
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE: /app/data/students.db
+    volumes:
+      - student_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  student_data:
+    name: student_data
+    external: true
